@@ -1,0 +1,9 @@
+version: 1
+window_minutes: 10
+failed_login_threshold: 5
+amount_multiplier: 4
+transfer_velocity_threshold: 5
+multi_account_threshold: 5
+download_mb_threshold: 1000
+network_packets_per_second: 100000
+alert_risk_threshold: 20

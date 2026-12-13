@@ -1,0 +1,20 @@
+version: 1
+weights:
+  multiple_failed_logins: 20
+  new_device: 15
+  new_ip: 10
+  high_value_transaction: 25
+  new_beneficiary: 15
+  rapid_transfer_velocity: 25
+  multi_account_ip: 25
+  multi_account_device: 30
+  bulk_data_access: 35
+  token_scope_violation: 40
+  privileged_data_access: 20
+  network_rate_anomaly: 35
+  account_takeover_composite: 20
+severity:
+  LOW: 0
+  MEDIUM: 30
+  HIGH: 50
+  CRITICAL: 70

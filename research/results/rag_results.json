@@ -1,0 +1,159 @@
+{
+  "provenance": {
+    "generated_at": "2026-10-15T19:26:59.457863+00:00",
+    "mode": "demo",
+    "retrieval_mode": "lexical-demo",
+    "model": null,
+    "seed": 42,
+    "test_scenarios": 128,
+    "template_split": "template index modulo 3; test=0, validation=1, development=2",
+    "corpus_sha256": "f167205386587a70cc42939930815eece93268678f8cbadab1ca95c977dd2d39",
+    "detection_config_sha256": "1845beec044e82278dcd72c1640b70cc5b9ee68c74afae7e21ffb91b6eabf1d8",
+    "risk_config_sha256": "aaef527f24aa98a4d5757036f7e24536c9daa8c16eb0ac8e11b04f4a1c17bd45",
+    "sample_limit": null
+  },
+  "hit_at_k": 0.7,
+  "recall_at_k": 0.65,
+  "mrr_at_k": 0.5533333333333333,
+  "k": 5,
+  "queries": [
+    {
+      "query": "credential stuffing across multiple accounts shared network failed authentication",
+      "relevant_ids": [
+        "credential_stuffing",
+        "T1110.004"
+      ]
+    },
+    {
+      "query": "account takeover new device failed logins abnormal transfers verify identity",
+      "relevant_ids": [
+        "account_takeover",
+        "authentication_policy"
+      ]
+    },
+    {
+      "query": "brute force repeated failed authentication attempts",
+      "relevant_ids": [
+        "brute_force",
+        "T1110"
+      ]
+    },
+    {
+      "query": "large transfer new beneficiary verify customer intent",
+      "relevant_ids": [
+        "suspicious_transaction",
+        "beneficiary_policy"
+      ]
+    },
+    {
+      "query": "API token scope violation service owner rotation",
+      "relevant_ids": [
+        "api_token_misuse"
+      ]
+    },
+    {
+      "query": "bulk data access download export authorization",
+      "relevant_ids": [
+        "data_access_anomaly",
+        "data_access_policy"
+      ]
+    },
+    {
+      "query": "incident escalation owner preserve evidence",
+      "relevant_ids": [
+        "incident_escalation"
+      ]
+    },
+    {
+      "query": "one device IP several accounts shared access",
+      "relevant_ids": [
+        "device_ip_abuse"
+      ]
+    },
+    {
+      "query": "legitimate high value customer configurable threshold",
+      "relevant_ids": [
+        "high_value_transfer_policy"
+      ]
+    },
+    {
+      "query": "new device MFA approved change",
+      "relevant_ids": [
+        "new_device_policy"
+      ]
+    }
+  ],
+  "missing_relevant_document_ids": [],
+  "rankings": [
+    [
+      "HIST-012",
+      "HIST-011",
+      "HIST-013",
+      "HIST-014",
+      "HIST-015"
+    ],
+    [
+      "HIST-004",
+      "HIST-001",
+      "HIST-002",
+      "HIST-003",
+      "HIST-005"
+    ],
+    [
+      "HIST-009",
+      "HIST-006",
+      "HIST-008",
+      "HIST-007",
+      "HIST-010"
+    ],
+    [
+      "HIST-020",
+      "HIST-016",
+      "beneficiary_policy",
+      "HIST-017",
+      "HIST-018"
+    ],
+    [
+      "api_token_misuse",
+      "HIST-033",
+      "HIST-032",
+      "HIST-034",
+      "HIST-035"
+    ],
+    [
+      "data_access_policy",
+      "data_access_anomaly",
+      "HIST-030",
+      "HIST-029",
+      "HIST-027"
+    ],
+    [
+      "incident_escalation",
+      "HIST-037",
+      "HIST-039",
+      "HIST-038",
+      "HIST-036"
+    ],
+    [
+      "HIST-022",
+      "HIST-024",
+      "HIST-021",
+      "HIST-025",
+      "device_ip_abuse"
+    ],
+    [
+      "high_value_transfer_policy",
+      "HIST-025",
+      "HIST-005",
+      "HIST-020",
+      "HIST-015"
+    ],
+    [
+      "new_device_policy",
+      "HIST-023",
+      "T1110.004",
+      "HIST-024",
+      "HIST-021"
+    ]
+  ]
+}

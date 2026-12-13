@@ -1,0 +1,45 @@
+{
+  "provenance": {
+    "generated_at": "2026-10-15T19:26:59.457863+00:00",
+    "mode": "demo",
+    "retrieval_mode": "lexical-demo",
+    "model": null,
+    "seed": 42,
+    "test_scenarios": 128,
+    "template_split": "template index modulo 3; test=0, validation=1, development=2",
+    "corpus_sha256": "f167205386587a70cc42939930815eece93268678f8cbadab1ca95c977dd2d39",
+    "detection_config_sha256": "1845beec044e82278dcd72c1640b70cc5b9ee68c74afae7e21ffb91b6eabf1d8",
+    "risk_config_sha256": "aaef527f24aa98a4d5757036f7e24536c9daa8c16eb0ac8e11b04f4a1c17bd45",
+    "sample_limit": null
+  },
+  "baselines": [
+    {
+      "name": "Rule-based",
+      "status": "completed",
+      "attempted": 128,
+      "completed": 128,
+      "failed": 0,
+      "coverage": 1.0,
+      "accuracy": 0.9375,
+      "f1": 0.923076923076923,
+      "macro_f1": 0.9448621553884712,
+      "latency_ms": 2.9046460947483865,
+      "llm_calls": 0
+    },
+    {
+      "name": "Single LLM",
+      "status": "not_run",
+      "reason": "Live LLM run requires configured credentials and --live."
+    },
+    {
+      "name": "RAG-only",
+      "status": "not_run",
+      "reason": "Live LLM run requires configured credentials and --live."
+    },
+    {
+      "name": "Multi-Agent RAG",
+      "status": "not_run",
+      "reason": "Live LLM run requires configured credentials and --live."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+# Use together with docker-compose.yml. Customer data has a separate PostgreSQL service/volume.
+services:
+  finpay-postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: finpay_customers
+      POSTGRES_USER: finpay
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: [finpay_customer_data:/var/lib/postgresql/data]
+    ports: ["127.0.0.1:5433:5432"]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U finpay -d finpay_customers"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  finpay-django:
+    build:
+      context: .
+      dockerfile: finpay_backend/Dockerfile
+    environment: &finpay-environment
+      FINPAY_DATABASE_URL: postgresql://finpay:${POSTGRES_PASSWORD}@finpay-postgres:5432/finpay_customers
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
+      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?Set JWT_SIGNING_KEY}
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,finpay-django
+      DEMO_MODE: "true"
+      FINPAY_SENTINEL_URL: http://backend:8000
+      FINPAY_SENTINEL_SERVICE_TOKEN: ${FINPAY_SENTINEL_SERVICE_TOKEN:?Set event service secret}
+      SENTINEL_FINPAY_SERVICE_TOKEN: ${SENTINEL_FINPAY_SERVICE_TOKEN:?Set action service secret}
+    ports: ["127.0.0.1:8001:8001"]
+    depends_on:
+      finpay-postgres: {condition: service_healthy}
+  finpay-event-worker:
+    build:
+      context: .
+      dockerfile: finpay_backend/Dockerfile
+    environment: *finpay-environment
+    command: [python, finpay_backend/manage.py, deliver_events, --watch]
+    restart: on-failure
+    depends_on: [finpay-django, backend]
+  finpay-frontend:
+    build: ./finpay_frontend
+    ports: ["127.0.0.1:8081:80"]
+    depends_on: [finpay-django]
+  backend:
+    environment:
+      AUTH_PROVIDER: django
+      FINPAY_IDENTITY_URL: http://finpay-django:8001
+      FINPAY_SENTINEL_SERVICE_TOKEN: ${FINPAY_SENTINEL_SERVICE_TOKEN}
+      SENTINEL_FINPAY_SERVICE_TOKEN: ${SENTINEL_FINPAY_SERVICE_TOKEN}
+  frontend:
+    depends_on: [finpay-django]
+volumes:
+  finpay_customer_data:

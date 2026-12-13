@@ -1,0 +1,13 @@
+{
+  "source": "https://huggingface.co/datasets/muzom/CIC-IDS2017",
+  "official_reference": "https://www.unb.ca/cic/datasets/ids-2017.html",
+  "file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+  "sha256": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee",
+  "labels": {
+    "BENIGN": 97718,
+    "DDoS": 128027
+  },
+  "rows": 225745,
+  "scope": "Friday afternoon DDoS subset only; controlled network capture, not production customer traffic",
+  "citation": "Sharafaldin, Lashkari and Ghorbani, Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization, ICISSP 2018"
+}

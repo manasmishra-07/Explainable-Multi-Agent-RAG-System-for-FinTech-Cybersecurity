@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY finpay_backend/requirements.txt finpay_backend/requirements.txt
+RUN pip install --no-cache-dir -r finpay_backend/requirements.txt
+COPY finpay_backend finpay_backend
+COPY scripts/cloud_start.py scripts/cloud_start.py
+RUN useradd --create-home finpay && chown -R finpay:finpay /app
+USER finpay
+ENV PYTHONUNBUFFERED=1
+CMD ["python", "-m", "scripts.cloud_start", "django"]

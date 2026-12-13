@@ -1,0 +1,191 @@
+{
+  "provenance": {
+    "domain": "cicids2017",
+    "version": "v2",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "embedding_provider": "local",
+    "sample_sha256": "fdad02bf3fbfd02109540b6df75db47c145934c3bc784804c560684e57b9fddc",
+    "specialist_sha256": "2437e3205d664bbda76acc231109572bdf52794ec47180feb566538f0e6cc040",
+    "corpus_sha256": "ee111f7f11f7942927d8d6eeacbd1df4a264c3db7567a98bc9593821e4e98713",
+    "code_sha256": {
+      "backend/app/agents/workflow.py": "ebfa559039829b986908681d01766f3a5f9db723605c66223c0d1e2968a58521",
+      "backend/app/detection/hybrid.py": "29bf7697d13a7854069e659cf42145c56015c3227e0443390696678485e0ab82",
+      "backend/app/detection/domain_features.py": "0fb2a1cfbe3a7caf9dad050ccde791a8aff862b86d97c0edcad889d21ec0f13b",
+      "backend/app/rag/context.py": "33e4a82c2d32cf6f6d0b38bca54b29950353fde72c43529fc5bde8938d93ad31",
+      "backend/app/rag/retriever.py": "396c8d05ce99632b173e34027420c91f31f1ba1369c61be6ffe953a7e606e4a2",
+      "backend/app/schemas/events.py": "d7a51960311e0233a506f38ec328bf3234a3dce3a0d2cf8c3f045bb5557e7b60",
+      "research/baselines/runner.py": "fb0483d55915712fdde56d0f9a6b2957b2dfb78ad921e667c3a9c7afa082d715",
+      "config/detection_rules.yaml": "1845beec044e82278dcd72c1640b70cc5b9ee68c74afae7e21ffb91b6eabf1d8",
+      "config/risk_rules.yaml": "aaef527f24aa98a4d5757036f7e24536c9daa8c16eb0ac8e11b04f4a1c17bd45",
+      "scripts/evaluate_v2.py": "0343395e996aaadff4d889a110348c1336633e947dd4210ff29889057ebcaa5d"
+    },
+    "architectures": [
+      "Rule-based",
+      "Specialist detector",
+      "Single LLM",
+      "RAG-only",
+      "Multi-Agent RAG"
+    ],
+    "delay_seconds": 15.0,
+    "http_timeout_seconds": 180.0,
+    "sample_count": 32,
+    "scope": "balanced diagnostic subsample of untouched test partition; not population accuracy"
+  },
+  "updated_at": "2026-12-03T21:45:01.194387+00:00",
+  "architectures": {
+    "Rule-based": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 0,
+      "decisions": 32,
+      "decision_coverage": 1.0,
+      "correct_over_planned": 0.5,
+      "decision_metrics": {
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tp": 0,
+          "tn": 16,
+          "fp": 0,
+          "fn": 16
+        },
+        "n": 32,
+        "macro_f1": 0.3333333333333333
+      },
+      "accuracy_wilson_95": [
+        0.33630614316859386,
+        0.6636938568314061
+      ],
+      "mean_latency_ms": 5.4867562507752154
+    },
+    "Specialist detector": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 0,
+      "decisions": 32,
+      "decision_coverage": 1.0,
+      "correct_over_planned": 1.0,
+      "decision_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tp": 16,
+          "tn": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "n": 32,
+        "macro_f1": 1.0
+      },
+      "accuracy_wilson_95": [
+        0.8928172849426366,
+        1.0
+      ],
+      "mean_latency_ms": 141.7309218745686
+    },
+    "Single LLM": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 0,
+      "decisions": 32,
+      "decision_coverage": 1.0,
+      "correct_over_planned": 0.53125,
+      "decision_metrics": {
+        "accuracy": 0.53125,
+        "precision": 0.5555555555555556,
+        "recall": 0.3125,
+        "f1": 0.39999999999999997,
+        "false_positive_rate": 0.25,
+        "confusion_matrix": {
+          "tp": 5,
+          "tn": 12,
+          "fp": 4,
+          "fn": 11
+        },
+        "n": 32,
+        "macro_f1": 0.5076923076923077
+      },
+      "accuracy_wilson_95": [
+        0.3644923793257382,
+        0.6913087009831766
+      ],
+      "mean_latency_ms": 13124.015334374235
+    },
+    "RAG-only": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 26,
+      "decisions": 6,
+      "decision_coverage": 0.1875,
+      "correct_over_planned": 0.0625,
+      "decision_metrics": {
+        "accuracy": 0.3333333333333333,
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "false_positive_rate": 0.8,
+        "confusion_matrix": {
+          "tp": 1,
+          "tn": 1,
+          "fp": 4,
+          "fn": 0
+        },
+        "n": 6,
+        "macro_f1": 0.33333333333333337
+      },
+      "accuracy_wilson_95": [
+        0.09676933255921683,
+        0.7000116786584712
+      ],
+      "mean_latency_ms": 12178.229359376019
+    },
+    "Multi-Agent RAG": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 6,
+      "decisions": 26,
+      "decision_coverage": 0.8125,
+      "correct_over_planned": 0.8125,
+      "decision_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tp": 10,
+          "tn": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "n": 26,
+        "macro_f1": 1.0
+      },
+      "accuracy_wilson_95": [
+        0.8712669561953784,
+        1.0000000000000002
+      ],
+      "mean_latency_ms": 27571.631153125963
+    }
+  },
+  "limitations": [
+    "Balanced small-sample LLM comparison; not population accuracy.",
+    "Specialist is supervised; standalone specialist baseline distinguishes its contribution.",
+    "Multi-agent final decisions abstain on disagreement or invalid citations.",
+    "CIC scope is one DDoS capture, not unseen-network generalization.",
+    "PaySim features include post-transaction balances; not pre-authorization fraud prevention.",
+    "Latency includes deliberate pacing; citation existence does not establish semantic entailment."
+  ]
+}

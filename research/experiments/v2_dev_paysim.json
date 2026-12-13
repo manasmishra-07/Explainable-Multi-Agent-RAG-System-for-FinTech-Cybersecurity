@@ -1,0 +1,55 @@
+{
+  "scope": "Validation partition integration check only; excluded from final test",
+  "records": [
+    {
+      "event": {
+        "event_id": "PAYSIM-16910f90577b-4073650",
+        "timestamp": "2020-01-13T13:00:00Z",
+        "source": "PAYSIM",
+        "event_type": "CASH_OUT",
+        "user_id": "C110591381",
+        "device_id": null,
+        "ip_address": null,
+        "amount": 375491.27,
+        "transaction_id": null,
+        "severity": null,
+        "features": {
+          "payment_oldbalanceOrg": 259126.0,
+          "payment_newbalanceOrig": 0.0,
+          "payment_oldbalanceDest": 0.0,
+          "payment_newbalanceDest": 375491.27,
+          "payment_origin_residual": -116365.27000000002,
+          "payment_destination_residual": 0.0,
+          "payment_merchant_destination": false,
+          "transaction_type": "CASH_OUT"
+        }
+      },
+      "actual": "SAFE"
+    },
+    {
+      "event": {
+        "event_id": "PAYSIM-16910f90577b-4095401",
+        "timestamp": "2020-01-13T13:00:00Z",
+        "source": "PAYSIM",
+        "event_type": "TRANSFER",
+        "user_id": "C1241022919",
+        "device_id": null,
+        "ip_address": null,
+        "amount": 82665.47,
+        "transaction_id": null,
+        "severity": null,
+        "features": {
+          "payment_oldbalanceOrg": 82665.47,
+          "payment_newbalanceOrig": 0.0,
+          "payment_oldbalanceDest": 0.0,
+          "payment_newbalanceDest": 0.0,
+          "payment_origin_residual": 0.0,
+          "payment_destination_residual": -82665.47,
+          "payment_merchant_destination": false,
+          "transaction_type": "TRANSFER"
+        }
+      },
+      "actual": "RISKY"
+    }
+  ]
+}

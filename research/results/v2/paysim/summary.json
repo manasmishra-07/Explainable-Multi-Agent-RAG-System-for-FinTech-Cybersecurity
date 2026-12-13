@@ -1,0 +1,191 @@
+{
+  "provenance": {
+    "domain": "paysim",
+    "version": "v2",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "embedding_provider": "local",
+    "sample_sha256": "8c3a81098d9113c09a34b2369424aab051a9e2be66a149f9cd5e029c6e3eb405",
+    "specialist_sha256": "840d51036ba01f6c7fab6548c2b95b88cdd2bb472ad2291494bf1dc063e067cb",
+    "corpus_sha256": "ee111f7f11f7942927d8d6eeacbd1df4a264c3db7567a98bc9593821e4e98713",
+    "code_sha256": {
+      "backend/app/agents/workflow.py": "ebfa559039829b986908681d01766f3a5f9db723605c66223c0d1e2968a58521",
+      "backend/app/detection/hybrid.py": "29bf7697d13a7854069e659cf42145c56015c3227e0443390696678485e0ab82",
+      "backend/app/detection/domain_features.py": "0fb2a1cfbe3a7caf9dad050ccde791a8aff862b86d97c0edcad889d21ec0f13b",
+      "backend/app/rag/context.py": "33e4a82c2d32cf6f6d0b38bca54b29950353fde72c43529fc5bde8938d93ad31",
+      "backend/app/rag/retriever.py": "396c8d05ce99632b173e34027420c91f31f1ba1369c61be6ffe953a7e606e4a2",
+      "backend/app/schemas/events.py": "d7a51960311e0233a506f38ec328bf3234a3dce3a0d2cf8c3f045bb5557e7b60",
+      "research/baselines/runner.py": "fb0483d55915712fdde56d0f9a6b2957b2dfb78ad921e667c3a9c7afa082d715",
+      "config/detection_rules.yaml": "1845beec044e82278dcd72c1640b70cc5b9ee68c74afae7e21ffb91b6eabf1d8",
+      "config/risk_rules.yaml": "aaef527f24aa98a4d5757036f7e24536c9daa8c16eb0ac8e11b04f4a1c17bd45",
+      "scripts/evaluate_v2.py": "0343395e996aaadff4d889a110348c1336633e947dd4210ff29889057ebcaa5d"
+    },
+    "architectures": [
+      "Rule-based",
+      "Specialist detector",
+      "Single LLM",
+      "RAG-only",
+      "Multi-Agent RAG"
+    ],
+    "delay_seconds": 15.0,
+    "http_timeout_seconds": 180.0,
+    "sample_count": 32,
+    "scope": "balanced diagnostic subsample of untouched test partition; not population accuracy"
+  },
+  "updated_at": "2026-12-03T20:56:31.699265+00:00",
+  "architectures": {
+    "Rule-based": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 0,
+      "decisions": 32,
+      "decision_coverage": 1.0,
+      "correct_over_planned": 0.5,
+      "decision_metrics": {
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tp": 0,
+          "tn": 16,
+          "fp": 0,
+          "fn": 16
+        },
+        "n": 32,
+        "macro_f1": 0.3333333333333333
+      },
+      "accuracy_wilson_95": [
+        0.33630614316859386,
+        0.6636938568314061
+      ],
+      "mean_latency_ms": 4.671600002438936
+    },
+    "Specialist detector": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 0,
+      "decisions": 32,
+      "decision_coverage": 1.0,
+      "correct_over_planned": 1.0,
+      "decision_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tp": 16,
+          "tn": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "n": 32,
+        "macro_f1": 1.0
+      },
+      "accuracy_wilson_95": [
+        0.8928172849426366,
+        1.0
+      ],
+      "mean_latency_ms": 612.0526406234603
+    },
+    "Single LLM": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 2,
+      "decisions": 30,
+      "decision_coverage": 0.9375,
+      "correct_over_planned": 0.8125,
+      "decision_metrics": {
+        "accuracy": 0.8666666666666667,
+        "precision": 0.7894736842105263,
+        "recall": 1.0,
+        "f1": 0.8823529411764706,
+        "false_positive_rate": 0.26666666666666666,
+        "confusion_matrix": {
+          "tp": 15,
+          "tn": 11,
+          "fp": 4,
+          "fn": 0
+        },
+        "n": 30,
+        "macro_f1": 0.8642533936651584
+      },
+      "accuracy_wilson_95": [
+        0.7031831605558306,
+        0.9469043057578189
+      ],
+      "mean_latency_ms": 14609.628443749898
+    },
+    "RAG-only": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 4,
+      "decisions": 28,
+      "decision_coverage": 0.875,
+      "correct_over_planned": 0.5625,
+      "decision_metrics": {
+        "accuracy": 0.6428571428571429,
+        "precision": 0.75,
+        "recall": 0.42857142857142855,
+        "f1": 0.5454545454545454,
+        "false_positive_rate": 0.14285714285714285,
+        "confusion_matrix": {
+          "tp": 6,
+          "tn": 12,
+          "fp": 2,
+          "fn": 8
+        },
+        "n": 28,
+        "macro_f1": 0.625668449197861
+      },
+      "accuracy_wilson_95": [
+        0.4582997758222723,
+        0.7929438802754113
+      ],
+      "mean_latency_ms": 15210.715109374632
+    },
+    "Multi-Agent RAG": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 0,
+      "decisions": 32,
+      "decision_coverage": 1.0,
+      "correct_over_planned": 1.0,
+      "decision_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tp": 16,
+          "tn": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "n": 32,
+        "macro_f1": 1.0
+      },
+      "accuracy_wilson_95": [
+        0.8928172849426366,
+        1.0
+      ],
+      "mean_latency_ms": 29152.274315624254
+    }
+  },
+  "limitations": [
+    "Balanced small-sample LLM comparison; not population accuracy.",
+    "Specialist is supervised; standalone specialist baseline distinguishes its contribution.",
+    "Multi-agent final decisions abstain on disagreement or invalid citations.",
+    "CIC scope is one DDoS capture, not unseen-network generalization.",
+    "PaySim features include post-transaction balances; not pre-authorization fraud prevention.",
+    "Latency includes deliberate pacing; citation existence does not establish semantic entailment."
+  ]
+}

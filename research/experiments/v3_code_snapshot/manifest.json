@@ -1,0 +1,38 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini",
+  "embedding_provider": "local",
+  "architectures": [
+    "Rule-based",
+    "Specialist detector",
+    "Single LLM",
+    "RAG-only",
+    "Classifier + RAG",
+    "Multi-Agent RAG"
+  ],
+  "code": {
+    "backend/app/agents/workflow.py": "28b2fe3ca8b491f4695e1852303767b4be17b126cf315e68f740b1fdf73a9ffd",
+    "backend/app/agents/rate_limit.py": "42f31e267591ebe3c1fbf22c35b7c66903440982cfbed9b54ecbdaeb475995c1",
+    "backend/app/detection/hybrid.py": "02130a6ef1833245620eb86e5447bb6e8b574018a4d36e261ee425b23afda991",
+    "backend/app/detection/probability.py": "19ca9c41019d310234a43a31f27aa40ff42a1ce5afc10f6761dd48f93770ba1c",
+    "backend/app/detection/domain_features.py": "0fb2a1cfbe3a7caf9dad050ccde791a8aff862b86d97c0edcad889d21ec0f13b",
+    "backend/app/schemas/events.py": "d7a51960311e0233a506f38ec328bf3234a3dce3a0d2cf8c3f045bb5557e7b60",
+    "backend/app/rag/retriever.py": "396c8d05ce99632b173e34027420c91f31f1ba1369c61be6ffe953a7e606e4a2",
+    "backend/app/rag/context.py": "33e4a82c2d32cf6f6d0b38bca54b29950353fde72c43529fc5bde8938d93ad31",
+    "research/baselines/runner.py": "a70693655b853b0cfc84d14ccfea23eb34957a16e19b91044a150212a17c1dee",
+    "scripts/evaluate_v3.py": "fc985d60972eeacb06a6368614cb448bcd4bd1e4a96ba43e8a62d42d5e7a823b",
+    "config/risk_rules.yaml": "aaef527f24aa98a4d5757036f7e24536c9daa8c16eb0ac8e11b04f4a1c17bd45",
+    "config/detection_rules.yaml": "1845beec044e82278dcd72c1640b70cc5b9ee68c74afae7e21ffb91b6eabf1d8"
+  },
+  "corpus_sha256": "ee111f7f11f7942927d8d6eeacbd1df4a264c3db7567a98bc9593821e4e98713",
+  "datasets": {
+    "paysim": {
+      "samples": "93aef8e63a18c3b74cff7b813ba7bc59c664cc6d329222d5a0ea9cfa63d1c2b8",
+      "model": "ea8aa005bae73be6b3999ebe67726cd23f9ffa7e13b1210d06e3326f0ca1f6f2"
+    },
+    "cicids2017": {
+      "samples": "bd4bbf21ef3792f9465db3e1676c96964ec21662e7dd1f6a3b1fe4800944f9a4",
+      "model": "0bab486b615a4bf4184fad8dd972f62b2de693cc696354e1a2f929b07ff3e915"
+    }
+  }
+}

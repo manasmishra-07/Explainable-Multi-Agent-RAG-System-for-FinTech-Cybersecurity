@@ -1,0 +1,144 @@
+{
+  "provenance": {
+    "dataset": "cicids2017",
+    "input_sha256": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee",
+    "per_class": 16,
+    "seed": 20261201,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini",
+    "live": true,
+    "embedding_provider": "local",
+    "corpus_sha256": "f167205386587a70cc42939930815eece93268678f8cbadab1ca95c977dd2d39",
+    "code_sha256": {
+      "scripts\\evaluate_external.py": "1c81ccdb3858cb627f73fee22ef662beb08bde8b57c765a7bece0241da845b62",
+      "research\\baselines\\runner.py": "0a046598375f0aea5f0ca964f175981777921b53a3f7966c2697c641939d579a",
+      "backend\\app\\agents\\workflow.py": "dadaeeb0c1e09d9fbc9b7909277300fcb86be04105eacb054e97bceb8305a9f6",
+      "backend\\app\\detection\\risk_features.py": "ccc4c85c9efdf5bfa615553b1775652198e86bfbae852f77885d5fc2472099e1",
+      "config\\detection_rules.yaml": "1845beec044e82278dcd72c1640b70cc5b9ee68c74afae7e21ffb91b6eabf1d8",
+      "config\\risk_rules.yaml": "aaef527f24aa98a4d5757036f7e24536c9daa8c16eb0ac8e11b04f4a1c17bd45"
+    }
+  },
+  "sampling": {
+    "eligible_counts": {
+      "SAFE": 97716,
+      "RISKY": 128027
+    },
+    "adapter_stats": {
+      "BENIGN": 97716,
+      "DDoS": 128027,
+      "rejected": 2
+    },
+    "selection": "seeded binary-stratified reservoir over supplied file",
+    "task": "independent flow attack/benign triage; only adapter-supported features",
+    "chronology": "adapter timestamps are artificial, not a temporal split"
+  },
+  "updated_at": "2026-12-01T18:53:20.794793+00:00",
+  "limitations": [
+    "Small balanced diagnostic sample, not population accuracy or production validation.",
+    "Existing feature adapters and rules are frozen, not trained on this benchmark.",
+    "Multi-Agent RAG gates LLM calls using rules; safe decisions may use no LLM.",
+    "Abstentions and API failures are separate from decided-record metrics.",
+    "Post-transaction balances are not available for pre-authorization detection.",
+    "CIC flow subset results do not establish detection of all network attack classes."
+  ],
+  "architectures": {
+    "Rule-based": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 0,
+      "decisions": 32,
+      "decision_coverage": 1.0,
+      "correct_over_planned": 0.5,
+      "decision_metrics": {
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tp": 0,
+          "tn": 16,
+          "fp": 0,
+          "fn": 16
+        },
+        "n": 32,
+        "macro_f1": 0.3333333333333333
+      },
+      "accuracy_wilson_95": [
+        0.33630614316859386,
+        0.6636938568314061
+      ],
+      "mean_latency_ms": 3.2411781248811167
+    },
+    "Single LLM": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 10,
+      "decisions": 22,
+      "decision_coverage": 0.6875,
+      "correct_over_planned": 0.25,
+      "decision_metrics": {
+        "accuracy": 0.36363636363636365,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.3333333333333333,
+        "confusion_matrix": {
+          "tp": 0,
+          "tn": 8,
+          "fp": 4,
+          "fn": 10
+        },
+        "n": 22,
+        "macro_f1": 0.26666666666666666
+      },
+      "accuracy_wilson_95": [
+        0.19732972772607899,
+        0.5704865065628195
+      ],
+      "mean_latency_ms": 7792.648959375583
+    },
+    "RAG-only": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 32,
+      "decisions": 0,
+      "decision_coverage": 0.0,
+      "correct_over_planned": 0.0,
+      "mean_latency_ms": 20941.769968743756
+    },
+    "Multi-Agent RAG": {
+      "attempted": 32,
+      "planned": 32,
+      "failures": 0,
+      "abstentions": 0,
+      "decisions": 32,
+      "decision_coverage": 1.0,
+      "correct_over_planned": 0.5,
+      "decision_metrics": {
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tp": 0,
+          "tn": 16,
+          "fp": 0,
+          "fn": 16
+        },
+        "n": 32,
+        "macro_f1": 0.3333333333333333
+      },
+      "accuracy_wilson_95": [
+        0.33630614316859386,
+        0.6636938568314061
+      ],
+      "mean_latency_ms": 8.527687501555192
+    }
+  },
+  "resume_driver_sha256": "7896a7e29a49954190b644bc208c7c4f97d5dce31bc011645e197970cadc57f9"
+}

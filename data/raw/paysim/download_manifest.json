@@ -1,0 +1,30 @@
+{
+  "source_url": "https://www.kaggle.com/datasets/ealaxi/paysim1",
+  "author_reference": "https://github.com/EdgarLopezPhD/PaySim",
+  "download_date": "2026-12-01",
+  "nature": "Public simulated mobile-money benchmark, not real customer records",
+  "archive_member": "PS_20174392719_1491204439457_log.csv",
+  "csv_file": "transactions.csv",
+  "sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+  "bytes": 493534783,
+  "rows": 6362620,
+  "label_counts": {
+    "0": 6354407,
+    "1": 8213
+  },
+  "chronological_step_order": true,
+  "columns": [
+    "step",
+    "type",
+    "amount",
+    "nameOrig",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "nameDest",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "isFraud",
+    "isFlaggedFraud"
+  ],
+  "evaluation_status": "not_yet_evaluated"
+}

@@ -1,0 +1,25 @@
+{
+  "phase": "development",
+  "samples": "9334d8286d609b32f9e2a18444933cf21413ffe00970fea441862645060a60e9",
+  "names": [
+    "V3 multi-agent",
+    "V4 multi-agent"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini",
+  "embedding": "local",
+  "files": {
+    "backend/app/agents/workflow_v4.py": "d3aa1da254a0641b690620521c8cbf5dbb32084d63e4aadbe33f7c58ff347952",
+    "backend/app/agents/workflow.py": "28b2fe3ca8b491f4695e1852303767b4be17b126cf315e68f740b1fdf73a9ffd",
+    "backend/app/schemas/events.py": "d7a51960311e0233a506f38ec328bf3234a3dce3a0d2cf8c3f045bb5557e7b60",
+    "backend/app/detection/hybrid.py": "02130a6ef1833245620eb86e5447bb6e8b574018a4d36e261ee425b23afda991",
+    "backend/app/detection/domain_features.py": "0fb2a1cfbe3a7caf9dad050ccde791a8aff862b86d97c0edcad889d21ec0f13b",
+    "backend/app/rag/context.py": "33e4a82c2d32cf6f6d0b38bca54b29950353fde72c43529fc5bde8938d93ad31",
+    "scripts/evaluate_screening_v4.py": "140dada4615b5988646b976ec23d5965c5355162e18fa14ecc4cd1b7a28e59f7"
+  },
+  "artifacts": {
+    "paysim": "ea8aa005bae73be6b3999ebe67726cd23f9ffa7e13b1210d06e3326f0ca1f6f2",
+    "cicids2017": "0bab486b615a4bf4184fad8dd972f62b2de693cc696354e1a2f929b07ff3e915"
+  },
+  "corpus": "ee111f7f11f7942927d8d6eeacbd1df4a264c3db7567a98bc9593821e4e98713"
+}

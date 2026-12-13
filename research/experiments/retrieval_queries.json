@@ -1,0 +1,12 @@
+[
+  {"query":"credential stuffing across multiple accounts shared network failed authentication", "relevant_ids":["credential_stuffing","T1110.004"]},
+  {"query":"account takeover new device failed logins abnormal transfers verify identity", "relevant_ids":["account_takeover","authentication_policy"]},
+  {"query":"brute force repeated failed authentication attempts", "relevant_ids":["brute_force","T1110"]},
+  {"query":"large transfer new beneficiary verify customer intent", "relevant_ids":["suspicious_transaction","beneficiary_policy"]},
+  {"query":"API token scope violation service owner rotation", "relevant_ids":["api_token_misuse"]},
+  {"query":"bulk data access download export authorization", "relevant_ids":["data_access_anomaly","data_access_policy"]},
+  {"query":"incident escalation owner preserve evidence", "relevant_ids":["incident_escalation"]},
+  {"query":"one device IP several accounts shared access", "relevant_ids":["device_ip_abuse"]},
+  {"query":"legitimate high value customer configurable threshold", "relevant_ids":["high_value_transfer_policy"]},
+  {"query":"new device MFA approved change", "relevant_ids":["new_device_policy"]}
+]

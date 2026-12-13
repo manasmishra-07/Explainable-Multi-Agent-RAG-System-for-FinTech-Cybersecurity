@@ -1,0 +1,493 @@
+{
+  "state": "complete",
+  "updated_at": "2026-12-06T19:55:21.764575+00:00",
+  "new_calls_this_invocation": 20,
+  "protocol": {
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini",
+    "embedding_provider": "local",
+    "architectures": [
+      "Rule-based",
+      "Specialist detector",
+      "Single LLM",
+      "RAG-only",
+      "Classifier + RAG",
+      "Multi-Agent RAG"
+    ],
+    "code": {
+      "backend/app/agents/workflow.py": "28b2fe3ca8b491f4695e1852303767b4be17b126cf315e68f740b1fdf73a9ffd",
+      "backend/app/agents/rate_limit.py": "42f31e267591ebe3c1fbf22c35b7c66903440982cfbed9b54ecbdaeb475995c1",
+      "backend/app/detection/hybrid.py": "02130a6ef1833245620eb86e5447bb6e8b574018a4d36e261ee425b23afda991",
+      "backend/app/detection/probability.py": "19ca9c41019d310234a43a31f27aa40ff42a1ce5afc10f6761dd48f93770ba1c",
+      "backend/app/detection/domain_features.py": "0fb2a1cfbe3a7caf9dad050ccde791a8aff862b86d97c0edcad889d21ec0f13b",
+      "backend/app/schemas/events.py": "d7a51960311e0233a506f38ec328bf3234a3dce3a0d2cf8c3f045bb5557e7b60",
+      "backend/app/rag/retriever.py": "396c8d05ce99632b173e34027420c91f31f1ba1369c61be6ffe953a7e606e4a2",
+      "backend/app/rag/context.py": "33e4a82c2d32cf6f6d0b38bca54b29950353fde72c43529fc5bde8938d93ad31",
+      "research/baselines/runner.py": "a70693655b853b0cfc84d14ccfea23eb34957a16e19b91044a150212a17c1dee",
+      "scripts/evaluate_v3.py": "fc985d60972eeacb06a6368614cb448bcd4bd1e4a96ba43e8a62d42d5e7a823b",
+      "config/risk_rules.yaml": "aaef527f24aa98a4d5757036f7e24536c9daa8c16eb0ac8e11b04f4a1c17bd45",
+      "config/detection_rules.yaml": "1845beec044e82278dcd72c1640b70cc5b9ee68c74afae7e21ffb91b6eabf1d8"
+    },
+    "corpus_sha256": "ee111f7f11f7942927d8d6eeacbd1df4a264c3db7567a98bc9593821e4e98713",
+    "datasets": {
+      "paysim": {
+        "samples": "93aef8e63a18c3b74cff7b813ba7bc59c664cc6d329222d5a0ea9cfa63d1c2b8",
+        "model": "ea8aa005bae73be6b3999ebe67726cd23f9ffa7e13b1210d06e3326f0ca1f6f2"
+      },
+      "cicids2017": {
+        "samples": "bd4bbf21ef3792f9465db3e1676c96964ec21662e7dd1f6a3b1fe4800944f9a4",
+        "model": "0bab486b615a4bf4184fad8dd972f62b2de693cc696354e1a2f929b07ff3e915"
+      }
+    }
+  },
+  "datasets": {
+    "paysim": {
+      "Rule-based": {
+        "attempted": 64,
+        "planned": 64,
+        "failures": 0,
+        "abstentions": 0,
+        "decisions": 64,
+        "decision_coverage": 1.0,
+        "correct_over_planned": 0.5,
+        "decision_metrics": {
+          "accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "tp": 0,
+            "tn": 32,
+            "fp": 0,
+            "fn": 32
+          },
+          "n": 64,
+          "macro_f1": 0.3333333333333333
+        },
+        "accuracy_wilson_95": [
+          0.38101888493214947,
+          0.6189811150678505
+        ],
+        "mean_latency_ms": 5.582765627877961,
+        "attack_recall_including_abstentions": 0.0,
+        "attack_recall_denominator": "Attempted successfully processed positive records; unattempted positives excluded until completion.",
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "mean_api_ms_per_completed_record": 0.0,
+        "semantic_faithfulness": "NOT_MEASURED: valid citation IDs do not establish semantic support.",
+        "dollar_cost": "NOT_ESTIMATED: token counts recorded; no assumed provider pricing."
+      },
+      "Specialist detector": {
+        "attempted": 64,
+        "planned": 64,
+        "failures": 0,
+        "abstentions": 0,
+        "decisions": 64,
+        "decision_coverage": 1.0,
+        "correct_over_planned": 1.0,
+        "decision_metrics": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "tp": 32,
+            "tn": 32,
+            "fp": 0,
+            "fn": 0
+          },
+          "n": 64,
+          "macro_f1": 1.0
+        },
+        "accuracy_wilson_95": [
+          0.9433739770288436,
+          1.0
+        ],
+        "mean_latency_ms": 79.53303125123057,
+        "attack_recall_including_abstentions": 1.0,
+        "attack_recall_denominator": "Attempted successfully processed positive records; unattempted positives excluded until completion.",
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "mean_api_ms_per_completed_record": 0.0,
+        "semantic_faithfulness": "NOT_MEASURED: valid citation IDs do not establish semantic support.",
+        "dollar_cost": "NOT_ESTIMATED: token counts recorded; no assumed provider pricing."
+      },
+      "Single LLM": {
+        "attempted": 64,
+        "planned": 64,
+        "failures": 0,
+        "abstentions": 12,
+        "decisions": 52,
+        "decision_coverage": 0.8125,
+        "correct_over_planned": 0.734375,
+        "decision_metrics": {
+          "accuracy": 0.9038461538461539,
+          "precision": 0.88,
+          "recall": 0.9166666666666666,
+          "f1": 0.8979591836734694,
+          "false_positive_rate": 0.10714285714285714,
+          "confusion_matrix": {
+            "tp": 22,
+            "tn": 25,
+            "fp": 3,
+            "fn": 2
+          },
+          "n": 52,
+          "macro_f1": 0.9035250463821892
+        },
+        "accuracy_wilson_95": [
+          0.79390118138839,
+          0.9582262648165898
+        ],
+        "mean_latency_ms": 13895.525310937046,
+        "attack_recall_including_abstentions": 0.6875,
+        "attack_recall_denominator": "Attempted successfully processed positive records; unattempted positives excluded until completion.",
+        "llm_calls": 64,
+        "input_tokens": 26778,
+        "output_tokens": 18333,
+        "mean_api_ms_per_completed_record": 2722.0634375,
+        "semantic_faithfulness": "NOT_MEASURED: valid citation IDs do not establish semantic support.",
+        "dollar_cost": "NOT_ESTIMATED: token counts recorded; no assumed provider pricing."
+      },
+      "RAG-only": {
+        "attempted": 64,
+        "planned": 64,
+        "failures": 0,
+        "abstentions": 36,
+        "decisions": 28,
+        "decision_coverage": 0.4375,
+        "correct_over_planned": 0.3125,
+        "decision_metrics": {
+          "accuracy": 0.7142857142857143,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "tp": 0,
+            "tn": 20,
+            "fp": 0,
+            "fn": 8
+          },
+          "n": 28,
+          "macro_f1": 0.4166666666666667
+        },
+        "accuracy_wilson_95": [
+          0.529403642629825,
+          0.8474618415167003
+        ],
+        "mean_latency_ms": 15430.366971870626,
+        "attack_recall_including_abstentions": 0.0,
+        "attack_recall_denominator": "Attempted successfully processed positive records; unattempted positives excluded until completion.",
+        "llm_calls": 64,
+        "input_tokens": 101466,
+        "output_tokens": 23543,
+        "mean_api_ms_per_completed_record": 2909.014375,
+        "semantic_faithfulness": "NOT_MEASURED: valid citation IDs do not establish semantic support.",
+        "dollar_cost": "NOT_ESTIMATED: token counts recorded; no assumed provider pricing."
+      },
+      "Classifier + RAG": {
+        "attempted": 64,
+        "planned": 64,
+        "failures": 0,
+        "abstentions": 30,
+        "decisions": 34,
+        "decision_coverage": 0.53125,
+        "correct_over_planned": 0.46875,
+        "decision_metrics": {
+          "accuracy": 0.8823529411764706,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "tp": 0,
+            "tn": 30,
+            "fp": 0,
+            "fn": 4
+          },
+          "n": 34,
+          "macro_f1": 0.46875
+        },
+        "accuracy_wilson_95": [
+          0.7337882520370121,
+          0.9532862902656388
+        ],
+        "mean_latency_ms": 18683.03832968968,
+        "attack_recall_including_abstentions": 0.0,
+        "attack_recall_denominator": "Attempted successfully processed positive records; unattempted positives excluded until completion.",
+        "llm_calls": 64,
+        "input_tokens": 143769,
+        "output_tokens": 23965,
+        "mean_api_ms_per_completed_record": 3517.77703125,
+        "semantic_faithfulness": "NOT_MEASURED: valid citation IDs do not establish semantic support.",
+        "dollar_cost": "NOT_ESTIMATED: token counts recorded; no assumed provider pricing."
+      },
+      "Multi-Agent RAG": {
+        "attempted": 64,
+        "planned": 64,
+        "failures": 0,
+        "abstentions": 18,
+        "decisions": 46,
+        "decision_coverage": 0.71875,
+        "correct_over_planned": 0.71875,
+        "decision_metrics": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "tp": 14,
+            "tn": 32,
+            "fp": 0,
+            "fn": 0
+          },
+          "n": 46,
+          "macro_f1": 1.0
+        },
+        "accuracy_wilson_95": [
+          0.9229238226702192,
+          1.0
+        ],
+        "mean_latency_ms": 30788.64244531178,
+        "attack_recall_including_abstentions": 0.4375,
+        "attack_recall_denominator": "Attempted successfully processed positive records; unattempted positives excluded until completion.",
+        "llm_calls": 128,
+        "input_tokens": 295166,
+        "output_tokens": 41110,
+        "mean_api_ms_per_completed_record": 7724.48109375,
+        "semantic_faithfulness": "NOT_MEASURED: valid citation IDs do not establish semantic support.",
+        "dollar_cost": "NOT_ESTIMATED: token counts recorded; no assumed provider pricing."
+      }
+    },
+    "cicids2017": {
+      "Rule-based": {
+        "attempted": 64,
+        "planned": 64,
+        "failures": 0,
+        "abstentions": 0,
+        "decisions": 64,
+        "decision_coverage": 1.0,
+        "correct_over_planned": 0.5,
+        "decision_metrics": {
+          "accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "tp": 0,
+            "tn": 32,
+            "fp": 0,
+            "fn": 32
+          },
+          "n": 64,
+          "macro_f1": 0.3333333333333333
+        },
+        "accuracy_wilson_95": [
+          0.38101888493214947,
+          0.6189811150678505
+        ],
+        "mean_latency_ms": 6.076596875118412,
+        "attack_recall_including_abstentions": 0.0,
+        "attack_recall_denominator": "Attempted successfully processed positive records; unattempted positives excluded until completion.",
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "mean_api_ms_per_completed_record": 0.0,
+        "semantic_faithfulness": "NOT_MEASURED: valid citation IDs do not establish semantic support.",
+        "dollar_cost": "NOT_ESTIMATED: token counts recorded; no assumed provider pricing."
+      },
+      "Specialist detector": {
+        "attempted": 64,
+        "planned": 64,
+        "failures": 0,
+        "abstentions": 0,
+        "decisions": 64,
+        "decision_coverage": 1.0,
+        "correct_over_planned": 1.0,
+        "decision_metrics": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "tp": 32,
+            "tn": 32,
+            "fp": 0,
+            "fn": 0
+          },
+          "n": 64,
+          "macro_f1": 1.0
+        },
+        "accuracy_wilson_95": [
+          0.9433739770288436,
+          1.0
+        ],
+        "mean_latency_ms": 23.556778122838296,
+        "attack_recall_including_abstentions": 1.0,
+        "attack_recall_denominator": "Attempted successfully processed positive records; unattempted positives excluded until completion.",
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "mean_api_ms_per_completed_record": 0.0,
+        "semantic_faithfulness": "NOT_MEASURED: valid citation IDs do not establish semantic support.",
+        "dollar_cost": "NOT_ESTIMATED: token counts recorded; no assumed provider pricing."
+      },
+      "Single LLM": {
+        "attempted": 64,
+        "planned": 64,
+        "failures": 0,
+        "abstentions": 35,
+        "decisions": 29,
+        "decision_coverage": 0.453125,
+        "correct_over_planned": 0.296875,
+        "decision_metrics": {
+          "accuracy": 0.6551724137931034,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.05,
+          "confusion_matrix": {
+            "tp": 0,
+            "tn": 19,
+            "fp": 1,
+            "fn": 9
+          },
+          "n": 29,
+          "macro_f1": 0.3958333333333333
+        },
+        "accuracy_wilson_95": [
+          0.47344776507155983,
+          0.8005949125080951
+        ],
+        "mean_latency_ms": 16492.649581252863,
+        "attack_recall_including_abstentions": 0.0,
+        "attack_recall_denominator": "Attempted successfully processed positive records; unattempted positives excluded until completion.",
+        "llm_calls": 64,
+        "input_tokens": 70955,
+        "output_tokens": 17652,
+        "mean_api_ms_per_completed_record": 4766.92125,
+        "semantic_faithfulness": "NOT_MEASURED: valid citation IDs do not establish semantic support.",
+        "dollar_cost": "NOT_ESTIMATED: token counts recorded; no assumed provider pricing."
+      },
+      "RAG-only": {
+        "attempted": 64,
+        "planned": 64,
+        "failures": 0,
+        "abstentions": 56,
+        "decisions": 8,
+        "decision_coverage": 0.125,
+        "correct_over_planned": 0.125,
+        "decision_metrics": {
+          "accuracy": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "tp": 0,
+            "tn": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "n": 8,
+          "macro_f1": 0.5
+        },
+        "accuracy_wilson_95": [
+          0.6755843804891231,
+          1.0
+        ],
+        "mean_latency_ms": 14279.845260935417,
+        "attack_recall_including_abstentions": 0.0,
+        "attack_recall_denominator": "Attempted successfully processed positive records; unattempted positives excluded until completion.",
+        "llm_calls": 64,
+        "input_tokens": 145067,
+        "output_tokens": 22762,
+        "mean_api_ms_per_completed_record": 2892.95140625,
+        "semantic_faithfulness": "NOT_MEASURED: valid citation IDs do not establish semantic support.",
+        "dollar_cost": "NOT_ESTIMATED: token counts recorded; no assumed provider pricing."
+      },
+      "Classifier + RAG": {
+        "attempted": 64,
+        "planned": 64,
+        "failures": 0,
+        "abstentions": 24,
+        "decisions": 40,
+        "decision_coverage": 0.625,
+        "correct_over_planned": 0.5,
+        "decision_metrics": {
+          "accuracy": 0.8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "tp": 0,
+            "tn": 32,
+            "fp": 0,
+            "fn": 8
+          },
+          "n": 40,
+          "macro_f1": 0.4444444444444444
+        },
+        "accuracy_wilson_95": [
+          0.6524239261814333,
+          0.8950013502683314
+        ],
+        "mean_latency_ms": 15063.769198439786,
+        "attack_recall_including_abstentions": 0.0,
+        "attack_recall_denominator": "Attempted successfully processed positive records; unattempted positives excluded until completion.",
+        "llm_calls": 64,
+        "input_tokens": 232065,
+        "output_tokens": 22355,
+        "mean_api_ms_per_completed_record": 3118.4075000000003,
+        "semantic_faithfulness": "NOT_MEASURED: valid citation IDs do not establish semantic support.",
+        "dollar_cost": "NOT_ESTIMATED: token counts recorded; no assumed provider pricing."
+      },
+      "Multi-Agent RAG": {
+        "attempted": 64,
+        "planned": 64,
+        "failures": 0,
+        "abstentions": 32,
+        "decisions": 32,
+        "decision_coverage": 0.5,
+        "correct_over_planned": 0.5,
+        "decision_metrics": {
+          "accuracy": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "tp": 0,
+            "tn": 32,
+            "fp": 0,
+            "fn": 0
+          },
+          "n": 32,
+          "macro_f1": 0.5
+        },
+        "accuracy_wilson_95": [
+          0.8928172849426366,
+          1.0
+        ],
+        "mean_latency_ms": 30459.361700000045,
+        "attack_recall_including_abstentions": 0.0,
+        "attack_recall_denominator": "Attempted successfully processed positive records; unattempted positives excluded until completion.",
+        "llm_calls": 128,
+        "input_tokens": 379406,
+        "output_tokens": 38202,
+        "mean_api_ms_per_completed_record": 6717.0465625,
+        "semantic_faithfulness": "NOT_MEASURED: valid citation IDs do not establish semantic support.",
+        "dollar_cost": "NOT_ESTIMATED: token counts recorded; no assumed provider pricing."
+      }
+    }
+  }
+}

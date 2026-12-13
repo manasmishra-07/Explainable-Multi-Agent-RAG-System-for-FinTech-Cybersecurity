@@ -1,0 +1,14 @@
+.venv
+frontend/node_modules
+frontend/dist
+.git
+.env
+tmp
+*.db
+data/raw
+data/qdrant
+__pycache__
+**/__pycache__
+**/node_modules
+data/llm_rate_limit.sqlite3*
+research/models/**/features.npz

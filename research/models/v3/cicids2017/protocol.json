@@ -1,0 +1,10 @@
+{
+  "seed": 20261204,
+  "domain": "cicids2017",
+  "per_class": 32,
+  "script_sha256": "62cdc69b52b6d6cf4b33c1733d514cc9514d7fc8e2fef99db1fbc52f41fb51a3",
+  "features_sha256": "fcf418154db12b0b6839f7aafb9fbbaefafc4904f07d03ea1f255851a3d19b7c",
+  "source_model_sha256": "2437e3205d664bbda76acc231109572bdf52794ec47180feb566538f0e6cc040",
+  "selection": "Two fixed candidate configurations per trained baseline; validation macro F1; threshold selected on validation attack F1.",
+  "scope": "Same V2 partitions, previously evaluated in aggregate. No new external-generalization claim."
+}
