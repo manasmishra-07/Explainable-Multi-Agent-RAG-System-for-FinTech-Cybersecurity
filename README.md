@@ -212,5 +212,5 @@ Follow the V4 protocol for a new live run. Archive previous results separately. 
 | [docs](docs/) | Design notes, protocols and historical implementation records |
 | [deploy](deploy/) | Optional hosting configuration. The local setup above runs independently of cloud hosting. |
 
-The project is a research implementation. It has no connection to real payment networks. External validation, independent analyst assessment and production security review remain future work.
+The project is a research implementation. It has no connection to real payment networks. External validation, independent analyst assessment and production security review remain future work..
 
